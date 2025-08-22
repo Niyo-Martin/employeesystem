@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Department Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:insert="~{fragments/navbar}"></div>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3 th:text="${department.id != null} ? 'Edit Department' : 'Add New Department'"></h3>
+                </div>
+                <div class="card-body">
+                    <!-- Display success/error messages -->
+                    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <form th:action="${department.id != null} ? @{/departments/update} : @{/departments}"
+                          th:object="${department}" method="post">
+
+                        <input type="hidden" th:field="*{id}" th:if="${department.id != null}" />
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name:</label>
+                            <input type="text" id="name" th:field="*{name}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''" />
+                            <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback" th:errors="*{name}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="location" class="form-label">Location:</label>
+                            <input type="text" id="location" th:field="*{location}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('location')} ? 'is-invalid' : ''" />
+                            <div th:if="${#fields.hasErrors('location')}" class="invalid-feedback" th:errors="*{location}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="headId" class="form-label">Head ID:</label>
+                            <input type="number" id="headId" th:field="*{headId}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('headId')} ? 'is-invalid' : ''" />
+                            <div th:if="${#fields.hasErrors('headId')}" class="invalid-feedback" th:errors="*{headId}"></div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary me-md-2">Save</button>
+                            <a th:href="@{/departments}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

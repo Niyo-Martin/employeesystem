@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Employee Form</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:insert="~{fragments/navbar}"></div>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header">
+                    <h3 th:text="${employee.id != null} ? 'Edit Employee' : 'Add New Employee'"></h3>
+                </div>
+                <div class="card-body">
+                    <form th:action="${employee.id != null} ? @{/employees/update} : @{/employees}"
+                          th:object="${employee}" method="post">
+
+                        <input type="hidden" th:field="*{id}" th:if="${employee.id != null}" />
+                        <input type="hidden" th:field="*{active}" />
+                        <input type="hidden" th:field="*{reason}" />
+
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Name:</label>
+                            <input type="text" id="name" th:field="*{name}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid' : ''" required />
+                            <div th:if="${#fields.hasErrors('name')}" class="invalid-feedback" th:errors="*{name}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email:</label>
+                            <input type="email" id="email" th:field="*{email}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid' : ''" required />
+                            <div th:if="${#fields.hasErrors('email')}" class="invalid-feedback" th:errors="*{email}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="salary" class="form-label">Salary:</label>
+                            <input type="number" id="salary" th:field="*{salary}" step="0.01" min="0" class="form-control"
+                                   th:classappend="${#fields.hasErrors('salary')} ? 'is-invalid' : ''" required />
+                            <div th:if="${#fields.hasErrors('salary')}" class="invalid-feedback" th:errors="*{salary}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="departmentId" class="form-label">Department ID:</label>
+                            <input type="number" id="departmentId" th:field="*{departmentId}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('departmentId')} ? 'is-invalid' : ''" />
+                            <div th:if="${#fields.hasErrors('departmentId')}" class="invalid-feedback" th:errors="*{departmentId}"></div>
+                            <small class="form-text text-muted"></small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="jobTitleId" class="form-label">Job Title ID:</label>
+                            <input type="number" id="jobTitleId" th:field="*{jobTitleId}" class="form-control"
+                                   th:classappend="${#fields.hasErrors('jobTitleId')} ? 'is-invalid' : ''" />
+                            <div th:if="${#fields.hasErrors('jobTitleId')}" class="invalid-feedback" th:errors="*{jobTitleId}"></div>
+                            <small class="form-text text-muted"></small>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary me-md-2">Save</button>
+                            <a th:href="@{/employees}" class="btn btn-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
